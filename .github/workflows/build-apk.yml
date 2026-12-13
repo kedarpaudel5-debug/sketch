@@ -14,6 +14,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Prepare www folder
+        run: |
+          mkdir -p www
+          find . -name index.html -not -path "./node_modules/*" -not -path "./www/index.html" -exec cp {} www/index.html \; -quit || true
+          ls -la www
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
