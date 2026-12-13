@@ -17,19 +17,11 @@ jobs:
       - name: Prepare www folder
         run: |
           mkdir -p www
-          find . -name index.html -not -path "./node_modules/*" -not -path "./www/index.html" -exec cp {} www/index.html \; -quit || true
+          find . -iname "*index.html" -not -path "./node_modules/*" -not -path "./.git/*" -not -path "./www/*" -exec cp {} www/index.html \; -quit
           ls -la www
+          test -s www/index.html
       - run: npm install
-      - name: Diagnostics
-        run: |
-          echo "--- node/npm"; node -v; npm -v
-          echo "--- files"; ls -la
-          echo "--- capacitor.config.json"; cat capacitor.config.json || true
-          echo "--- package.json"; cat package.json || true
-          echo "--- www"; ls -la www || true
-          echo "--- capacitor packages"; ls node_modules/@capacitor || true
-          echo "--- cap add (verbose)"
-          npx cap add android 2>&1 || echo "CAP ADD FAILED code $?"
+      - run: npx cap add android
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
