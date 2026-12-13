@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water Canal Design Planner | Kedar Paudel WMO</title>
+<style>
+:root{--navy:#12334a;--blue:#176f91;--teal:#168b83;--bg:#eef3f5;--ink:#173747;--muted:#617986;--line:#d3dfe4;--concrete:#e6e5df;--water:#75cde5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman","Kalimati",serif}
+header{background:linear-gradient(120deg,#102e43,#176d83);color:#fff;padding:20px clamp(14px,4vw,48px)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:clamp(22px,3vw,32px);margin:0 0 5px}header p{margin:0;color:#d9edf2;font-size:13px}.byline{font-size:13px;font-weight:700;letter-spacing:.3px;color:#fff;border:1px solid #ffffff55;padding:9px 12px;border-radius:8px}
+main{max-width:1500px;margin:auto;padding:20px clamp(12px,3vw,30px) 40px}.layout{display:grid;grid-template-columns:390px minmax(0,1fr);gap:17px;align-items:start}
+.panel,.view,.summary{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 18px #1537470b}
+.panel{padding:17px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.panel h2,.view h2{font-size:16px;color:var(--blue);margin:0}
+.section-title{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:#66808c;font-weight:800;margin:16px 0 9px;border-bottom:1px solid #e8eef1;padding-bottom:6px}
+.field{margin-bottom:11px}.field label{display:block;font-size:12px;font-weight:700;color:#385564;margin-bottom:5px}
+input,select{width:100%;padding:9px 10px;border:1px solid #c8d7de;border-radius:7px;font-size:14px;color:var(--ink);background:#fff}
+input:focus,select:focus{outline:2px solid #b8e2ec;border-color:#4a9db8}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hint{font-size:10px;color:#718792;margin-top:3px;line-height:1.4}
+button{border:0;border-radius:8px;background:var(--blue);color:#fff;padding:10px 12px;font-weight:700;font-size:12px;cursor:pointer}button:hover{filter:brightness(.94)}button.secondary{background:#e7eff2;color:#244b5d}button.teal{background:var(--teal)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}.metric{background:#eaf5f7;border:1px solid #d7e9ed;border-radius:10px;padding:11px}.metric span{display:block;font-size:10px;color:#5c7783;margin-bottom:5px}.metric strong{font-size:18px;color:#15516a}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:14px}.view{padding:12px;min-width:0;border-radius:0;border:1px solid #344c58;box-shadow:none;background:#fff}.view.full{grid-column:1/-1}.view-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.tag{background:#edf4f6;color:#426978;border-radius:20px;padding:5px 8px;font-size:10px;white-space:nowrap}
+svg{width:100%;height:auto;display:block;background:#fff;border:1.5px solid #263f4b;border-radius:0;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #aebdc4}
+svg text{font-family:"Times New Roman","Kalimati",serif!important}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:#657d88;margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.summary{padding:12px;margin-top:14px;box-shadow:none;border-radius:8px}.summary .table{font-size:11px}.summary .table td,.summary .table th{padding:6px}.summary h2{font-size:15px;margin:0 0 10px}.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{padding:8px;border-bottom:1px solid #e7edf0;text-align:left}.table th{color:#5c7580;background:#f6f9fa}
+.note{background:#fff8e9;border:1px solid #f0dfb7;color:#6b552c;border-radius:9px;padding:11px;font-size:11px;line-height:1.55;margin-top:13px}
+.modal{display:none;position:fixed;inset:0;background:#0d2639a8;z-index:10;padding:18px;overflow:auto}.modal.show{display:flex;align-items:center;justify-content:center}.modal-card{background:#fff;border-radius:14px;max-width:760px;width:100%;padding:22px;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal h2{margin:0;color:var(--navy);font-size:20px}.modal h3{font-size:14px;color:#17627d;margin:18px 0 6px}.modal p,.modal li{font-size:13px;line-height:1.6;color:#405c69}.close{background:#eaf0f2;color:#254858}
+footer{text-align:center;color:#6b818b;font-size:11px;padding:18px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.panel{position:static;max-height:none}.views{grid-template-columns:1fr}.view.full{grid-column:auto}}
+@media(max-width:620px){.results{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr 1fr}.byline{width:100%}}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header,.panel,.results,footer,.view-head,.legend,.actions,.note,.summary{display:none!important}
+  main{max-width:none!important;margin:0!important;padding:0!important}
+  .layout,.layout>section,.views{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+  .view{display:block!important;width:100%!important;margin:0 0 5mm!important;padding:0!important;border:0!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+  .view svg{width:100%!important;height:auto!important;max-height:180mm!important;border:0!important;box-shadow:none!important}
+}
+</style></head>
+<body>
+<header><div class="brand"><div><div class="byline" style="display:inline-block;margin-bottom:10px">Developed by Kedar Paudel · WMO</div><h1>Water Canal Design Planner</h1><p>सिँचाइ कुलोको प्रारम्भिक डिजाइन, dimension drawing, quantity र hydraulic calculation</p></div></div></header>
+<main><div class="layout">
+<aside class="panel">
+<h2>Canal Design Input / डिजाइन विवरण</h2>
+<div class="section-title">१. कुलोको प्रकार</div>
+<div class="field"><label>Canal Type / कुलोको प्रकार</label><select id="type">
+<option value="u">U-shaped RCC / Concrete Lined Canal</option>
+<option value="rect">Rectangular Lined Canal</option>
+<option value="trap">Trapezoidal Lined Canal</option>
+<option value="earth">Earthen Trapezoidal Canal</option>
+<option value="pipe">Circular Pipe Canal</option></select></div>
+<div class="field"><label>Drawing Unit</label><select id="unit"><option value="m">Meter (m)</option><option value="cm">Centimeter (cm)</option></select></div>
+<div class="section-title">२. मुख्य आयाम (Dimensions)</div>
+<div class="field"><label>Canal Length / कुल लम्बाइ (<span class="unit-label">m</span>)</label><input id="length" type="number" min="0.1" step=".1" value="100"></div>
+<div class="two"><div class="field"><label>Clear bottom width b (<span class="unit-label">m</span>)</label><input id="b" type="number" min=".05" step=".01" value=".35"></div><div class="field"><label>Water depth y (<span class="unit-label">m</span>)</label><input id="depth" type="number" min=".05" step=".01" value=".30"></div></div>
+<div class="section-title">३. RCC र PCC विवरण</div>
+<div class="two"><div class="field"><label>RCC Side wall thickness (<span class="unit-label">m</span>)</label><input id="wall" type="number" min=".01" step=".01" value=".12"></div><div class="field"><label>RCC Bed thickness (<span class="unit-label">m</span>)</label><input id="bed" type="number" min=".01" step=".01" value=".12"></div></div>
+<div class="two"><div class="field"><label>PCC bed width (<span class="unit-label">m</span>)</label><input id="pccWidth" type="number" min=".05" step=".01" value=".65"></div><div class="field"><label>PCC thickness (<span class="unit-label">m</span>)</label><input id="pccThk" type="number" min=".02" step=".01" value=".075"></div></div>
+<div class="two"><div class="field"><label>PCC Grade</label><select id="pccGrade"><option>M10</option><option>M7.5</option><option>M15</option></select></div><div class="field"><label>RCC Grade</label><select id="rccGrade"><option>M20</option><option>M25</option><option>M15</option><option>M30</option></select></div></div>
+<div class="two"><div class="field"><label>Freeboard (<span class="unit-label">m</span>)</label><input id="fb" type="number" min="0" step=".01" value=".10"></div><div class="field"><label>Side slope z:1</label><input id="z" type="number" min="0" step=".1" value="1"></div></div>
+<div class="field"><label>Pipe internal diameter (<span class="unit-label">m</span>) — pipe type मा</label><input id="dia" type="number" min=".05" step=".01" value=".60"></div>
+<div class="section-title">५. TMT Reinforcement / डण्डी विवरण</div>
+<div class="field"><label>TMT Bar Diameter / डण्डीको व्यास (mm)</label><select id="tmtDia"><option value="8">8 mm</option><option value="10" selected>10 mm</option><option value="12">12 mm</option><option value="16">16 mm</option><option value="20">20 mm</option><option value="25">25 mm</option></select><div class="hint">यो diameter प्रयोगकर्ताले छान्ने हो; संरचनात्मक डिजाइनबाट पुष्टि गर्नुपर्छ।</div></div>
+<div class="field"><label><input id="showTmt" type="checkbox" checked style="width:auto;vertical-align:middle"> Show TMT bars in drawing / Sketch मा TMT देखाउने</label></div>
+<div class="section-title">४. Excavation Work / खन्ने कामको आयाम</div>
+<div class="two"><div class="field"><label>Side clearance (each side) (<span class="unit-label">m</span>)</label><input id="excSide" type="number" min="0" step=".01" value=".15"></div><div class="field"><label>Extra excavation depth (<span class="unit-label">m</span>)</label><input id="excExtra" type="number" min="0" step=".01" value=".10"></div></div>
+<div class="hint">कुलोको बाहिरी चौडाइभन्दा दुवैतर्फ थप खन्ने ठाउँ र PCC/soling मुनि थप गहिराइ। वास्तविक माटो, working space र साइटअनुसार मिलाउनुहोस्।</div>
+<div class="section-title">५. Freeboard र Soling</div>
+<div class="field"><label><input id="useFb" type="checkbox" style="width:auto;vertical-align:middle"> Provide Freeboard / Freeboard राख्ने</label><div class="hint">Uncheck गर्दा freeboard 0 हुन्छ। आवश्यक भए cm unit छानेर 0 भन्दा सानो/ठूलो मान राख्न सकिन्छ।</div></div>
+<div class="field"><label><input id="useSoling" type="checkbox" style="width:auto;vertical-align:middle"> Provide Soling Layer / सोलिङ गर्ने</label></div>
+<div class="field" id="solingField" style="display:none"><label>Soling thickness (<span class="unit-label">m</span>)</label><input id="solingThk" type="number" min="0" step=".01" value=".10"></div>
+<div class="section-title">६. Formwork / Plywood विवरण</div>
+<div class="field"><label><input id="useForm" type="checkbox" checked style="width:auto;vertical-align:middle"> Provide Formwork / Plywood shuttering देखाउने</label></div>
+<div class="two"><div class="field"><label>Plywood thickness (mm)</label><select id="plyThk"><option value="9">9 mm</option><option value="12" selected>12 mm</option><option value="15">15 mm</option><option value="18">18 mm</option></select></div><div class="field"><label>Panel width (<span class="unit-label">m</span>)</label><input id="plyWidth" type="number" min=".1" step=".01" value="1.22"></div></div>
+<div class="two"><div class="field"><label>Panel height (<span class="unit-label">m</span>)</label><input id="plyHeight" type="number" min=".1" step=".01" value=".50"></div><div class="field"><label>Panel length (<span class="unit-label">m</span>)</label><input id="plyLength" type="number" min=".1" step=".01" value="2.44"></div></div>
+<div class="hint">Plywood panel size editable छ। Formwork area दुईवटा side wall का दुवै सतहको प्रारम्भिक अनुमान हो; वास्तविक shuttering layout site अनुसार मिलाउनुहोस्।</div>
+<div class="section-title">५. Drawing / Office Details</div>
+<div class="field"><label>Office Name / कार्यालयको नाम</label><input id="officeName" type="text" placeholder="कार्यालयको नाम लेख्नुहोस्"></div>
+<div class="field"><label>Location / स्थान</label><input id="location" type="text" placeholder="जिल्ला, पालिका, स्थान"></div>
+<div class="two"><div class="field"><label>Estimated By</label><input id="estimatedBy" type="text" placeholder="नाम / पद"></div><div class="field"><label>Checked By</label><input id="checkedBy" type="text" placeholder="नाम / पद"></div></div>
+<div class="field"><label>Approved By</label><input id="approvedBy" type="text" placeholder="नाम / पद"></div>
+<div class="field"><label>Drawing Colour / रङ</label><select id="drawColor"><option value="#176f91">Engineering Blue</option><option value="#168b83">Teal Green</option><option value="#8b5e34">Earth Brown</option><option value="#5b6470">Graphite</option><option value="#7b4ca0">Violet</option></select></div>
+  <div class="section-title">Material Light Colours / सामग्रीका हल्का रङ</div>
+  <div class="two"><div class="field"><label>RCC Colour</label><input id="rccColor" type="color" value="#e2eaf0"></div><div class="field"><label>PCC Colour</label><input id="pccColor" type="color" value="#fff0c9"></div></div>
+  <div class="field"><label>Soling Colour</label><input id="solingColor" type="color" value="#e8dfd2"></div>
+  <div class="hint">यी हल्का रङ Cross-section, Side View र 3D View मा देखिन्छन्।</div>
+<div class="section-title">६. Hydraulic Parameters</div>
+<div class="two"><div class="field"><label>Bed slope S (m/m)</label><input id="slope" type="number" min=".00001" step=".0001" value=".001"></div><div class="field"><label>Manning n</label><input id="n" type="number" min=".008" step=".001" value=".015"></div></div>
+<div class="field"><label>Lining / Material</label><select id="material"><option>RCC / Concrete</option><option>Stone masonry</option><option>Brick masonry</option><option>Compacted earth</option></select></div>
+<div class="summary"><h2>Quantity Summary / परिमाण सारांश</h2><table class="table"><thead><tr><th>विवरण</th><th>परिमाण</th><th>एकाइ</th></tr></thead><tbody id="qtyRows"></tbody></table></div>
+<div class="actions"><button onclick="window.print()">Print / PDF</button><button class="secondary" onclick="resetAll()">Reset</button></div>
+<div class="actions"><button class="teal help-btn" onclick="openTips()">Tips & Thumb Rules / डिजाइन सुझाव</button></div>
+<div class="note"><b>महत्त्वपूर्ण:</b> देखाइएका dimension र calculation प्रारम्भिक planning का लागि हुन्। वास्तविक निर्माणअघि discharge, soil condition, seepage, erosion, structural stability तथा स्वीकृत मापदण्डअनुसार प्राविधिक जाँच आवश्यक हुन्छ।</div>
+</aside>
+<section>
+<div class="results">
+<div class="metric"><span>Flow Area A</span><strong id="area">—</strong></div><div class="metric"><span>Hydraulic Radius R</span><strong id="radius">—</strong></div><div class="metric"><span>Velocity V</span><strong id="velocity">—</strong></div><div class="metric"><span>Discharge Q</span><strong id="flow">—</strong></div>
+</div>
+<div class="views">
+<div class="view full"><div class="view-head"><h2>१. Top View — माथिबाट दृश्य</h2><span class="tag">PLAN</span></div><svg id="topSvg" viewBox="0 0 1100 270"></svg></div>
+<div class="view full"><div class="view-head"><h2>२. Side View — छेउबाट दृश्य</h2><span class="tag">LONGITUDINAL ELEVATION</span></div><svg id="sideSvg" viewBox="0 0 1100 300"></svg></div>
+<div class="view full"><div class="view-head"><h2>३. Cross-section — अनुप्रस्थ काट</h2><span class="tag">TYPICAL SECTION</span></div><svg id="crossSvg" viewBox="0 0 1100 600"></svg></div>
+<div class="view full"><div class="view-head"><h2>४. 3D Isometric View — त्रि-आयामिक दृश्य</h2><span class="tag">MATERIAL LAYERS + FORMWORK</span></div><svg id="isoSvg" viewBox="0 0 1100 470"></svg><div class="legend"><span><i class="dot" style="background:#b9c5cc"></i>RCC</span><span><i class="dot" style="background:#f0c36e"></i>PCC</span><span><i class="dot" style="background:#9b805d"></i>Soling</span><span><i class="dot" style="background:#74cbe6"></i>Water</span><span><i class="dot" style="background:#e2a34b"></i>Plywood Formwork</span></div></div>
+</div>
+
+</section></div></main>
+<footer>Water Canal Design Planner · Developed by Kedar Paudel WMO</footer>
+<div class="modal" id="tipsModal" onclick="if(event.target===this)closeTips()"><div class="modal-card"><div class="modal-head"><h2>Design Tips & Thumb Rules</h2><button class="close" onclick="closeTips()">Close ✕</button></div>
+<h3>१. कुलोको प्रकार छनोट</h3><ul><li><b>U-shaped / Rectangular lined:</b> सीमित चौडाइ, स्थिर जमिन वा concrete lining आवश्यक पर्ने ठाउँमा विचार गर्न सकिन्छ।</li><li><b>Trapezoidal lined:</b> खुला कुलोमा ढल्केको side र lining चाहिने अवस्थामा प्रयोग हुन्छ।</li><li><b>Earthen trapezoidal:</b> उपयुक्त माटो र कम seepage जोखिम भएको अवस्थामा; side slope माटोअनुसार निर्धारण गर्नुपर्छ।</li><li><b>Circular pipe:</b> road crossing वा बन्द conduit जस्ता अवस्थाका लागि hydraulic design आवश्यक हुन्छ।</li></ul>
+<h3>२. Thumb rules — प्रारम्भिक जाँच मात्र</h3><ul><li>Freeboard पानीको सतहभन्दा माथिको अतिरिक्त उचाइ हो; कुलोको आकार, discharge, wave र site condition अनुसार निर्धारण गर्नुहोस्।</li><li>Concrete lining को wall/bed thickness संरचनागत load, subgrade, crack control र workmanship अनुसार डिजाइन गर्नुहोस्; एउटै thickness सबै ठाउँमा लागू हुँदैन।</li><li>Manning n सतहको roughness अनुसार छान्नुहोस्। Concrete, masonry र earthen channel का मान फरक हुन्छन्।</li><li>Bed slope ले velocity र discharge दुवैमा असर गर्छ। धेरै velocity ले erosion र कम velocity ले sediment deposition गराउन सक्छ।</li><li>बाहिरी आयाम, excavation, reinforcement, joints, transitions र outlet structures छुट्टै जाँच/मापन गर्नुहोस्।</li></ul>
+<h3>३. डिजाइन अघि आवश्यक जाँच</h3><ul><li>Design discharge र command area को पानीको माग</li><li>Topographic survey, longitudinal profile र cross-section</li><li>Soil bearing capacity, groundwater र seepage condition</li><li>Permissible velocity, sediment load, freeboard र maintenance access</li><li>स्थानीय निकाय/सम्बन्धित प्राविधिक मापदण्ड र स्वीकृति</li></ul>
+<p><b>सावधानी:</b> यी सुझावहरू सामान्य मार्गदर्शन हुन्, प्रमाणित डिजाइन मापदण्ड वा site-specific engineering calculation को विकल्प होइनन्।</p></div></div>
+<script>
+const $=id=>document.getElementById(id), ids=['type','length','b','depth','wall','bed','pccWidth','pccThk','pccGrade','rccGrade','fb','excSide','excExtra','z','dia','slope','n','material','tmtDia','showTmt','useFb','useSoling','solingThk','useForm','plyThk','plyWidth','plyHeight','plyLength','officeName','location','estimatedBy','checkedBy','approvedBy','drawColor','rccColor','pccColor','solingColor'];
+const num=id=>Math.max(0,Number($(id).value)||0), f=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):'—';
+const unitFactor=()=> $('unit').value==='cm'?.01:1;
+const df=(v,d=2)=>f(v/unitFactor(),d)+' '+$('unit').value;
+function syncUnitLabels(){document.querySelectorAll('.unit-label').forEach(e=>e.textContent=$('unit').value);}
+function dim(x1,y1,x2,y2,label,offset=0){
+ let vertical=Math.abs(x2-x1)<1;
+ let a=vertical?x1+offset:x1,b=vertical?x2+offset:x2;
+ let c=vertical?y1:y1+offset,d=vertical?y2:y2+offset;
+ let tx=vertical?a+12:(a+b)/2,ty=vertical?(c+d)/2:(offset<0?c-8:c+18);
+ let width=Math.max(82,label.length*7.1+18),height=25;
+ return `<g stroke="#111" fill="none" stroke-width="1.25">
+ <path d="M${x1} ${y1} L${vertical?a:x1} ${vertical?c:c} M${x2} ${y2} L${vertical?b:x2} ${vertical?d:d}"/>
+ <path d="M${a} ${c} L${b} ${d}"/>
+ <path d="M${a} ${c} l9 -4 M${a} ${c} l9 4 M${b} ${d} l-9 -4 M${b} ${d} l-9 4"/>
+ </g><rect x="${tx-width/2}" y="${ty-height+5}" width="${width}" height="${height}" fill="#fff" opacity=".96"/>
+ <text x="${tx}" y="${ty}" font-size="16" font-family="Times New Roman, Kalimati, serif" font-weight="700" text-anchor="middle" fill="#111">${label}</text>`;
+}
+function cadSheet(title,sub='ALL DIMENSIONS IN METRES'){
+ return `<rect x="5" y="5" width="1090" height="260" fill="#fff" stroke="#344c58" stroke-width="1.2"/>
+ <rect x="12" y="12" width="1076" height="246" fill="none" stroke="#a8b5bb" stroke-width=".7"/>
+ <text x="28" y="27" font-size="11" font-family="Arial" font-weight="700" letter-spacing="1.2" fill="#243c47">${title}</text>
+ <text x="1070" y="27" text-anchor="end" font-size="9" font-family="Arial" fill="#536873">${sub}</text>
+ <path d="M18 35H1082" stroke="#8b9ba2" stroke-width=".7"/>`;
+}
+function update(){
+ const type=$('type').value,k=unitFactor(),L=Math.max(.1,num('length')*k),b=Math.max(.01,num('b')*k),y=Math.max(.01,num('depth')*k),w=Math.max(.005,num('wall')*k),bt=Math.max(.005,num('bed')*k),pccW=Math.max(.05,num('pccWidth')*k),pccT=Math.max(.01,num('pccThk')*k),fb=($('useFb').checked?num('fb'):0)*k,excSide=Math.max(0,num('excSide')*k),excExtra=Math.max(0,num('excExtra')*k),solingT=$('useSoling').checked?num('solingThk')*k:0,formOn=$('useForm').checked,plyW=num('plyWidth')*k,plyH=num('plyHeight')*k,plyL=num('plyLength')*k,plyT=num('plyThk'),z=num('z'),D=Math.max(.01,num('dia')*k),S=Math.max(.000001,num('slope')),n=Math.max(.008,num('n'));
+ syncUnitLabels();$('fb').disabled=!$('useFb').checked;$('solingField').style.display=$('useSoling').checked?'block':'none';document.documentElement.style.setProperty('--blue',$('drawColor').value);
+ let A,P,topClear,outerW,outerD,rccArea;
+ if(type==='pipe'){A=Math.PI*D*D/4;P=Math.PI*D;topClear=D;outerW=D+2*w;outerD=D+2*w;rccArea=Math.PI*((D/2+w)**2-(D/2)**2);}
+ else if(type==='trap'||type==='earth'){topClear=b+2*z*(y+fb);A=y*(b+z*y);P=b+2*y*Math.sqrt(1+z*z);outerW=b+2*z*(y+fb)+(type==='earth'?0:2*w);outerD=y+fb+(type==='earth'?0:bt);rccArea=type==='earth'?0:(outerW*(y+fb)-A);}
+ else{topClear=b;A=b*y;P=b+2*y;outerW=b+2*w;outerD=y+fb+bt;rccArea=2*w*(y+fb)+b*bt;}
+ if(type==='u'||type==='rect'){A=b*y;P=b+2*y;topClear=b;outerW=b+2*w;outerD=y+fb+bt;rccArea=2*w*(y+fb)+b*bt;}
+ if(type==='earth'){outerW=topClear;outerD=y+fb;}
+ let R=A/P,V=(1/n)*Math.pow(R,2/3)*Math.sqrt(S),Q=A*V,exc=(outerW+2*excSide)*(outerD+pccT+solingT+excExtra)*L,rccVol=rccArea*L,pccVol=(type==='earth'?0:pccW*pccT*L),solingVol=solingT>0?pccW*solingT*L:0;
+ $('area').textContent=f(A,3)+' m²';$('radius').textContent=f(R,3)+' m';$('velocity').textContent=f(V,3)+' m/s';$('flow').textContent=f(Q,3)+' m³/s';
+ drawTop(type,L,b,w,topClear,outerW);drawSide(type,L,y,fb,outerD);drawCross(type,b,y,z,fb,w,bt,D,topClear,outerW,outerD,pccW,pccT,solingT,excSide,excExtra);drawIso(type,L,b,y,z,fb,w,bt,pccW,pccT,solingT,formOn,plyT,plyW,plyH,plyL);
+ const formArea=formOn?4*L*(y+fb):0,plySheetArea=plyW*plyL,plySheets=formOn&&plySheetArea>0?Math.ceil(formArea/plySheetArea):0;
+ $('qtyRows').innerHTML=`<tr><td>TMT bar diameter (selected)</td><td>${$('tmtDia').value}</td><td>mm</td></tr><tr><td>Canal length</td><td>${f(L/unitFactor(),2)}</td><td>${$('unit').value}</td></tr><tr><td>Clear channel width / diameter</td><td>${f((type==='pipe'?D:b)/unitFactor(),2)}</td><td>${$('unit').value}</td></tr><tr><td>RCC side wall thickness</td><td>${f(w/unitFactor(),2)}</td><td>${$('unit').value}</td></tr><tr><td>RCC bed thickness</td><td>${f(bt/unitFactor(),2)}</td><td>${$('unit').value}</td></tr><tr><td>PCC bed width × thickness</td><td>${f(pccW/unitFactor(),2)} × ${f(pccT/unitFactor(),2)}</td><td>${$('unit').value}</td></tr><tr><td>RCC grade / approximate volume</td><td>${$('rccGrade').value} / ${f(rccVol,3)}</td><td>m³</td></tr><tr><td>PCC grade / approximate volume</td><td>${$('pccGrade').value} / ${f(pccVol,3)}</td><td>m³</td></tr><tr><td>Soling ${solingT>0?'(provided)':'(not provided)'}</td><td>${solingT>0?f(solingT/unitFactor(),2)+' × '+f(solingVol,3):'—'}</td><td>${solingT>0?$('unit').value+' / m³':'—'}</td></tr><tr><td>Excavation size (W × D) / खन्ने आयाम</td><td>${f((outerW+2*excSide)/unitFactor(),2)} × ${f((outerD+pccT+solingT+excExtra)/unitFactor(),2)}</td><td>${$('unit').value}</td></tr><tr><td>Approx. excavation volume (simple prism)</td><td>${f(exc,3)}</td><td>m³</td></tr><tr><td>Plywood panel dimensions (W × H × L), thickness</td><td>${formOn?`${f(plyW/unitFactor(),2)} × ${f(plyH/unitFactor(),2)} × ${f(plyL/unitFactor(),2)} / ${plyT}`:'—'}</td><td>${formOn?$('unit').value+' / mm':'—'}</td></tr><tr><td>Formwork area (both faces of 2 walls, approx.)</td><td>${formOn?f(formArea,2):'—'}</td><td>${formOn?'m²':'—'}</td></tr><tr><td>Plywood ${plyT} mm (${f(plyW/unitFactor(),2)} × ${f(plyL/unitFactor(),2)} ${$('unit').value} sheet)</td><td>${formOn?plySheets:'—'}</td><td>${formOn?'sheets (approx.)':'—'}</td></tr><tr><td>Hydraulic discharge (Manning)</td><td>${f(Q,3)}</td><td>m³/s</td></tr>`;
+}
+function drawTop(type,L,b,w,clear,outer){
+ const accent=$('drawColor').value;const s=$('topSvg'),x=105,len=875,cy=145,scale=118/Math.max(outer,.1),ow=outer*scale,iw=clear*scale;
+ let drawing=type==='pipe'
+ ? `<rect x="${x}" y="${cy-ow/2}" width="${len}" height="${ow}" rx="${ow/2}" fill="#e2e2df" stroke="#111" stroke-width="2.4"/><rect x="${x}" y="${cy-iw/2}" width="${len}" height="${iw}" rx="${iw/2}" fill="#fff" stroke="#111" stroke-width="1.5"/>`
+ : `<rect x="${x}" y="${cy-ow/2}" width="${len}" height="${ow}" fill="#e2e2df" stroke="#111" stroke-width="2.4"/><rect x="${x}" y="${cy-iw/2}" width="${len}" height="${iw}" fill="#fff" stroke="#111" stroke-width="1.5"/>`;
+ s.innerHTML=`<rect x="5" y="5" width="1090" height="260" fill="#fff" stroke="#344c58" stroke-width="1.2"/><rect x="12" y="12" width="1076" height="246" fill="none" stroke="#a8b5bb" stroke-width=".7"/>
+ <text x="28" y="27" font-size="11" font-weight="700" letter-spacing="1.1" fill="${accent}">01  PLAN / TOP VIEW</text><text x="1070" y="27" text-anchor="end" font-size="9" fill="#536873">ALL DIMENSIONS IN ${$('unit').value.toUpperCase()}</text><path d="M18 35H1082" stroke="#8b9ba2" stroke-width=".7"/>
+ <defs><marker id="cadFlow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#111"/></marker></defs>
+ ${drawing}<path d="M${x+320} ${cy} H${x+560}" stroke="#111" stroke-width="2" marker-end="url(#cadFlow)"/>
+ ${dim(x,cy-ow/2,x+len,cy-ow/2,`L = ${df(L)}`,-58)}
+ ${dim(x+len+5,cy-ow/2,x+len+5,cy+ow/2,`W = ${df(outer)}`,35)}
+ <text x="${x+len/2}" y="${cy+5}" font-size="13" text-anchor="middle" fill="#111" font-weight="700">FLOW DIRECTION</text>
+ <path d="M18 226H1082" stroke="#a8b5bb" stroke-width=".7"/><text x="28" y="243" font-size="10" fill="#334b56">CANAL TYPE: ${type.toUpperCase()}</text><text x="1070" y="243" text-anchor="end" font-size="10" fill="#334b56">DRAWING: WC-01  |  SCALE: NTS</text>`;
+}
+function drawSide(type,L,y,fb,outerD){
+ const accent=$('drawColor').value;const s=$('sideSvg'),x=105,len=875,ground=174,drop=Math.min(52,L*num('slope')*100),h=Math.min(82,outerD*125);
+ s.innerHTML=`<rect x="5" y="5" width="1090" height="290" fill="#fff" stroke="#344c58" stroke-width="1.2"/><rect x="12" y="12" width="1076" height="276" fill="none" stroke="#a8b5bb" stroke-width=".7"/>
+ <text x="28" y="27" font-size="11" font-weight="700" letter-spacing="1.1" fill="${accent}">02  LONGITUDINAL SECTION / SIDE VIEW</text><text x="1070" y="27" text-anchor="end" font-size="9" fill="#536873">ALL DIMENSIONS IN ${$('unit').value.toUpperCase()}</text><path d="M18 35H1082" stroke="#8b9ba2" stroke-width=".7"/>
+ <path d="M${x} ${ground-h} L${x+len} ${ground-h-drop}" fill="none" stroke="${$('rccColor').value}" stroke-width="5" opacity=".95"/>
+ <path d="M${x} ${ground+8} L${x+len} ${ground+8-drop}" fill="none" stroke="${$('rccColor').value}" stroke-width="5"/>
+ <path d="M${x} ${ground-h} L${x} ${ground+8} M${x+len} ${ground-h-drop} L${x+len} ${ground+8-drop}" fill="none" stroke="${$('rccColor').value}" stroke-width="5"/>
+ <path d="M${x-5} ${ground+13} L${x+len+5} ${ground+13-drop}" fill="none" stroke="${$('pccColor').value}" stroke-width="4"/>
+ <path d="M${x-8} ${ground+18} L${x+len+8} ${ground+18-drop}" fill="none" stroke="${$('solingColor').value}" stroke-width="4"/>
+ <path d="M${x+3} ${ground-h*.55} L${x+len-3} ${ground-h*.55-drop}" fill="none" stroke="#2788a8" stroke-width="2" stroke-dasharray="8 5"/>
+ <path d="M${x+3} ${ground-h*.55+7} L${x+len-3} ${ground-h*.55+7-drop}" fill="none" stroke="#74cbe6" stroke-width="1.5" stroke-dasharray="4 4"/>
+ <path d="M${x-20} ${ground+14} H${x+len+20}" stroke="#111" stroke-width="1.4" stroke-dasharray="10 4 2 4"/>
+ ${dim(x,ground-h-4,x+len,ground-h-4,`CANAL LENGTH = ${df(L)}`,-43)}
+ <path d="M${x+len-20} ${ground-h-drop-8} L${x+len+28} ${ground-h-drop-8}" stroke="#111" stroke-width="1"/><text x="${x+len+32}" y="${ground-h-drop-4}" font-size="12" fill="#111">F.S.L.</text>
+ <text x="${x+len/2}" y="219" text-anchor="middle" font-size="13" fill="#111" font-weight="700">BED FALL = ${df(L*num('slope'),2)}     |     BED SLOPE (S) = ${num('slope')}</text>
+ <text x="${x+8}" y="${ground-h*.55-10}" font-size="11" fill="#2788a8">WATER LEVEL · TRANSPARENT LINE VIEW</text><text x="${x+12}" y="${ground+31}" font-size="10" fill="${$('solingColor').value}">SOLING</text><text x="${x+170}" y="${ground+31}" font-size="10" fill="${$('pccColor').value}">PCC</text><text x="${x+330}" y="${ground+31}" font-size="10" fill="${$('rccColor').value}">RCC</text><text x="${x+len-4}" y="${ground+34}" text-anchor="end" font-size="12" fill="#111" font-weight="700">FLOW →</text>
+ <path d="M18 260H1082" stroke="#a8b5bb" stroke-width=".7"/><text x="28" y="277" font-size="10" fill="#334b56">PROFILE: ${type.toUpperCase()}</text><text x="1070" y="277" text-anchor="end" font-size="10" fill="#334b56">DRAWING: WC-02  |  SCALE: NTS</text>`;
+}
+function drawCross(type,b,y,z,fb,w,bt,D,clear,outer,outerD,pccW,pccT,solingT,excSide,excExtra){
+ const s=$('crossSvg'),cx=545,base=350,scale=Math.min(390/Math.max(outer,pccW,.2),270/Math.max(outerD+pccT,.2)),bw=(type==='pipe'?D:b)*scale,wall=w*scale,floor=bt*scale,depth=(type==='pipe'?D:y)*scale,free=fb*scale,pw=pccW*scale,pt=pccT*scale;
+ let markup='';const office=$('officeName').value||'OFFICE NAME';const loc=$('location').value||'LOCATION';const sign=`ESTIMATED BY: ${$('estimatedBy').value||'—'}   |   CHECKED BY: ${$('checkedBy').value||'—'}   |   APPROVED BY: ${$('approvedBy').value||'—'}`;const accent=$('drawColor').value;
+ if(type==='pipe'){
+ let r=bw/2,cy=base-r-floor,exW=outer+2*excSide,exD=outerD+pccT+solingT+excExtra,exHalf=exW*scale/2,exHeight=exD*scale;
+ markup=`<rect x="${cx-exHalf}" y="${cy-r-wall}" width="${exW*scale}" height="${exHeight}" fill="none" stroke="#c46b25" stroke-width="2.5" stroke-dasharray="9 5"/><circle cx="${cx}" cy="${cy}" r="${r+wall}" fill="${$('rccColor').value}" fill-opacity=".72" stroke="#52636d" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#75cde5" stroke="#2788a8" stroke-width="1.5"/>${dim(cx-r,cy,cx+r,cy,`Internal diameter = ${df(D)}`, -r-35)}${dim(cx-exHalf,cy+exHeight/2,cx+exHalf,cy+exHeight/2,`EXCAVATION WIDTH = ${df(exW)}`,32)}${dim(cx+exHalf,cy-r-wall,cx+exHalf,cy-r-wall+exHeight,`EXCAVATION DEPTH = ${df(exD)}`,65)}`;
+ }else{
+ let left=cx-bw/2,right=cx+bw/2,top=base-depth,outerL=left-wall,outerR=right+wall,outerTop=top-free,bot=base+floor,pccL=cx-pw/2,pccR=cx+pw/2,pccBot=bot+pt,solingPx=solingT*scale;
+ if(type==='trap'||type==='earth'){
+ let sl=z*depth,tl=left-sl,tr=right+sl,otl=tl-wall,otr=tr+wall;
+ markup=`<path d="M${otl} ${outerTop} L${outerL} ${bot} H${outerR} L${otr} ${outerTop}" fill="${$('rccColor').value}" fill-opacity=".72" stroke="#52636d" stroke-width="2.5"/>${type==='earth'?'':`<rect x="${pccL}" y="${bot}" width="${pw}" height="${pt}" fill="${$('pccColor').value}" fill-opacity=".82" stroke="#9c6b24" stroke-width="2"/>`}<path d="M${tl} ${top} L${left} ${base} H${right} L${tr} ${top} L${tr} ${top-free} L${tl} ${top-free}Z" fill="#75cde5" stroke="#2788a8" stroke-width="1.5"/>${dim(left,base+8,right,base+8,`Bottom width = ${df(b)}`,26)}${dim(tl,top,tr,top,`Top water width = ${df(b+2*z*y)}`,-52)}${type==='earth'?'':dim(pccL,pccBot,pccR,pccBot,`PCC width = ${df(pccW)}`,58)}`;
+ }else{
+ markup=`<path d="M${outerL} ${outerTop} V${bot} H${outerR} V${outerTop} H${right} V${base} H${left} V${outerTop}Z" fill="${$('rccColor').value}" fill-opacity=".72" stroke="#52636d" stroke-width="2.5"/><path d="M${left} ${top} H${right} V${base} H${left}Z" fill="#75cde5" stroke="#2788a8" stroke-width="1.5"/><rect x="${pccL}" y="${bot}" width="${pw}" height="${pt}" fill="${$('pccColor').value}" fill-opacity=".82" stroke="#9c6b24" stroke-width="2"/>${dim(left,base+8,right,base+8,`Clear width = ${df(b)}`,24)}${dim(outerL,pccBot,outerR,pccBot,`RCC outside width = ${df(b+2*w)}`,88)}${dim(pccL,pccBot,pccR,pccBot,`PCC width = ${df(pccW)}`,58)}`;
+ }
+ if(type!=='earth'&&solingPx>0) markup+=`<rect x="${pccL}" y="${pccBot}" width="${pw}" height="${solingPx}" fill="${$('solingColor').value}" fill-opacity=".86" stroke="#59442e" stroke-width="2"/><text x="${cx}" y="${pccBot+solingPx/2+4}" text-anchor="middle" font-size="11" fill="#4e3b24" font-weight="700">SOLING</text>`;
+ const exPx=excSide*scale,exDepthPx=excExtra*scale,exL=(type==='trap'||type==='earth'?cx-(b/2+z*y+w)*scale:cx-(b/2+w)*scale)-exPx,exR=(type==='trap'||type==='earth'?cx+(b/2+z*y+w)*scale:cx+(b/2+w)*scale)+exPx,exBottom=pccBot+solingPx+exDepthPx;
+ markup+=`<path d="M${exL} ${outerTop-2} V${exBottom} H${exR} V${outerTop-2}" fill="none" stroke="#c46b25" stroke-width="2.5" stroke-dasharray="9 5"/>${dim(exL,exBottom+8,exR,exBottom+8,`EXCAVATION WIDTH = ${df(outer+2*excSide)}`,30)}${dim(exR,outerTop-2,exR,exBottom,`EXCAVATION DEPTH = ${df(outerD+pccT+solingT+excExtra)}`,72)}
+ <text x="${cx}" y="${Math.min(outerTop-10,245)}" text-anchor="middle" font-size="10" fill="#b45e1c" font-weight="700">DASHED LINE = EXCAVATION LIMIT</text>`;
+ markup+=`${dim(outerR,outerTop,outerR,pccBot+solingPx,`Overall depth = ${df(outerD+pccT+solingT)}`,52)}
+ <text x="${cx}" y="55" text-anchor="middle" font-size="18" font-weight="700" fill="${accent}">TYPICAL CROSS-SECTION — ${type.toUpperCase()}</text>
+ <g font-size="14" font-weight="700" fill="#173747">
+ <text x="55" y="82">FREEBOARD = ${$('useFb').checked?df(fb):'NOT PROVIDED (0)'}</text><text x="55" y="101" font-size="11" font-weight="400">Water level देखि canal top सम्मको safety height</text>
+ <text x="55" y="130">WATER DEPTH (y) = ${df(y)}</text><text x="55" y="149" font-size="11" font-weight="400">Bed देखि normal water level सम्मको गहिराइ</text>
+ <text x="825" y="95">RCC WALL = ${df(w)}</text><text x="825" y="114" font-size="11" font-weight="400">Concrete side lining thickness</text>
+ <text x="825" y="145">RCC BED = ${df(bt)}</text><text x="825" y="164" font-size="11" font-weight="400">Canal bottom RCC slab thickness</text>
+ <text x="825" y="195">PCC = ${df(pccT)}</text><text x="825" y="214" font-size="11" font-weight="400">Lean concrete base layer thickness</text>
+ </g>
+ <path d="M${cx+12} ${base-depth/2} L790 100 M${cx+12} ${base+floor/2} L790 150 M${cx} ${bot+pt/2} L790 200" stroke="${accent}" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+ ${$('showTmt').checked?`<g stroke="#b22b27" stroke-width="3" fill="none"><path d="M${cx-bw/2-wall/2} ${top+10}V${base-5} M${cx+bw/2+wall/2} ${top+10}V${base-5} M${cx-bw/2+5} ${base+floor/2}H${cx+bw/2-5}M${cx-bw/2+5} ${base+floor/2+5}H${cx+bw/2-5} ${base+floor/2+5}"/></g><text x="545" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#a51f1b">TMT Ø ${$('tmtDia').value} mm (illustrative only)</text>`:''}
+ ${$('useForm').checked?`<g fill="none" stroke="#e2a34b" stroke-width="5" stroke-dasharray="8 4"><path d="M${cx-bw/2-wall-7} ${outerTop-2}V${base+floor+pt+solingPx+8} M${cx+bw/2+wall+7} ${outerTop-2}V${base+floor+pt+solingPx+8}"/></g><text x="${cx+260}" y="${base+floor+pt+solingPx+24}" font-size="10" fill="#b87920">PLYWOOD FORMWORK ${$('plyThk').value} mm</text>`:''}
+ <text x="${cx}" y="462" text-anchor="middle" font-size="13" fill="#405c69">PCC BED WIDTH = ${df(pccW)}  |  PCC GRADE ${$('pccGrade').value}  |  RCC GRADE ${$('rccGrade').value}</text>`;
+ }
+ s.innerHTML=`<rect x="5" y="5" width="1090" height="590" fill="#fff" stroke="#344c58" stroke-width="1.2"/><rect x="12" y="12" width="1076" height="576" fill="none" stroke="#a8b5bb" stroke-width=".7"/><text x="28" y="27" font-size="11" font-weight="700" letter-spacing="1.1" fill="#243c47">03  TYPICAL CROSS-SECTION / SECTION A-A</text><text x="1070" y="27" text-anchor="end" font-size="9" fill="#536873">ALL DIMENSIONS IN ${$('unit').value.toUpperCase()}</text><path d="M18 35H1082" stroke="#8b9ba2" stroke-width=".7"/>${markup}
+ <path d="M18 435H1082" stroke="#a8b5bb" stroke-width=".7"/>
+ <rect x="28" y="532" width="1044" height="48" fill="#fafbfb" stroke="#8b9ba2" stroke-width=".8"/>
+ <text x="40" y="550" font-size="10" font-weight="700" fill="#263f4b">LAYER / MATERIAL NOTES</text>
+ <text x="40" y="548" font-size="10" font-weight="700" fill="#263f4b">${office}  |  ${loc}</text><text x="40" y="565" font-size="9" fill="#263f4b">${sign}</text><text x="40" y="578" font-size="8" fill="#263f4b">RCC WALL ${df(w)} | RCC BED ${df(bt)} | PCC ${df(pccT)} | SOLING ${solingT>0?df(solingT):"NOT PROVIDED"} | WC-03 / NTS</text>`;
+}
+function drawIso(type,L,b,y,z,fb,w,bt,pccW,pccT,solingT,formOn,plyT,plyW,plyH,plyL){
+ const s=$('isoSvg'),accent=$('drawColor').value,baseX=285,baseY=285,run=570,dx=175,wallH=Math.max(28,Math.min(85,(y+fb)*110)),bedH=16,pccH=13,solH=solingT>0?Math.max(6,solingT*65):0;
+ const a=baseX, bX=baseX+run, c=baseX+run+dx, d=baseX+dx, shift=wallH;
+ const top=`${a},${baseY-shift} ${bX},${baseY-shift-35} ${c},${baseY-shift+45} ${d},${baseY-shift+80}`;
+ const bedTop=`${a},${baseY} ${bX},${baseY-35} ${c},${baseY+45} ${d},${baseY+80}`;
+ const bedBot=`${a},${baseY+bedH} ${bX},${baseY+bedH-35} ${c},${baseY+bedH+45} ${d},${baseY+bedH+80}`;
+ const pccBot=`${a},${baseY+bedH+pccH} ${bX},${baseY+bedH+pccH-35} ${c},${baseY+bedH+pccH+45} ${d},${baseY+bedH+pccH+80}`;
+ const solBot=`${a},${baseY+bedH+pccH+solH} ${bX},${baseY+bedH+pccH+solH-35} ${c},${baseY+bedH+pccH+solH+45} ${d},${baseY+bedH+pccH+solH+80}`;
+ const wallBack=`${a},${baseY-shift} ${d},${baseY-shift+80} ${d},${baseY+80} ${a},${baseY}`;
+ const wallFront=`${bX},${baseY-shift-35} ${c},${baseY-shift+45} ${c},${baseY+45} ${bX},${baseY-35}`;
+ const water=`${a+12},${baseY-shift*.58} ${bX-12},${baseY-shift*.58-35} ${c-12},${baseY-shift*.58+45} ${d+12},${baseY-shift*.58+80}`;
+ s.innerHTML=`<rect x="5" y="5" width="1090" height="460" fill="#fff" stroke="#344c58" stroke-width="1.2"/><rect x="12" y="12" width="1076" height="446" fill="none" stroke="#a8b5bb" stroke-width=".7"/><text x="28" y="28" font-size="11" font-weight="700" fill="${accent}">04  ISOMETRIC 3D VIEW / MATERIAL EXPLODED PROFILE</text><text x="1070" y="28" text-anchor="end" font-size="9" fill="#536873">SCHEMATIC · NOT TO SCALE</text><path d="M18 36H1082" stroke="#8b9ba2" stroke-width=".7"/>
+ ${solH>0?`<polygon points="${solBot}" fill="${$('solingColor').value}" fill-opacity=".86" stroke="#59442e" stroke-width="2"/>`:''}
+ <polygon points="${pccBot}" fill="${$('pccColor').value}" fill-opacity=".88" stroke="#9c6b24" stroke-width="2"/>
+ <polygon points="${bedBot}" fill="${$('rccColor').value}" fill-opacity=".72" stroke="#52636d" stroke-width="2"/>
+ <polygon points="${wallBack}" fill="${$('rccColor').value}" fill-opacity=".65" stroke="#52636d" stroke-width="2"/><polygon points="${wallFront}" fill="${$('rccColor').value}" fill-opacity=".58" stroke="#52636d" stroke-width="2"/>
+ <polygon points="${water}" fill="#74cbe6" fill-opacity=".55" stroke="#2788a8" stroke-width="1.5"/>
+ <polyline points="${top}" fill="none" stroke="#52636d" stroke-width="3"/>
+ ${formOn?`<polygon points="${a-13},${baseY-shift-3} ${a-13},${baseY+bedH+10} ${d-13},${baseY+bedH+90} ${d-13},${baseY-shift+77}" fill="#e2a34b" fill-opacity=".20" stroke="#d18b2c" stroke-width="3" stroke-dasharray="7 4"/><polygon points="${bX+13},${baseY-shift-38} ${bX+13},${baseY-20} ${c+13},${baseY+60} ${c+13},${baseY-shift+42}" fill="#e2a34b" fill-opacity=".20" stroke="#d18b2c" stroke-width="3" stroke-dasharray="7 4"/>`:''}
+ <g font-size="14" font-weight="700" fill="#243c47"><text x="760" y="112">RCC WALL / BED</text><path d="M748 116L670 170" stroke="#52636d" fill="none" stroke-width="1.5"/><text x="760" y="158">PCC BED</text><path d="M748 162L650 335" stroke="#9c6b24" fill="none" stroke-width="1.5"/><text x="760" y="202">SOLING ${solH>0?'PROVIDED':'NOT PROVIDED'}</text><path d="M748 206L700 365" stroke="#59442e" fill="none" stroke-width="1.5"/>${formOn?`<text x="760" y="246">PLYWOOD FORMWORK ${plyT} mm</text><text x="760" y="267" font-size="11" font-weight="400">Panel: ${df(plyW)} × ${df(plyH)} × ${df(plyL)}</text>`:''}</g>
+ <text x="28" y="420" font-size="11" fill="#536873">CANAL LENGTH: ${df(L)}  |  CLEAR WIDTH: ${df(b)}  |  WATER DEPTH: ${df(y)}  |  FREEBOARD: ${$('useFb').checked?df(fb):'0'}</text><text x="28" y="440" font-size="10" fill="#536873">RCC ${$('rccGrade').value} · PCC ${$('pccGrade').value} · Layers use separate colours and semi-transparent surfaces for visual identification.</text>`;
+}
+function resetAll(){ $('unit').value='m';$('useFb').checked=false;$('useSoling').checked=false;$('solingThk').value=.10;$('useForm').checked=true;$('plyThk').value='12';$('plyWidth').value=1.22;$('plyHeight').value=.50;$('plyLength').value=2.44;$('officeName').value='';$('location').value='';$('estimatedBy').value='';$('checkedBy').value='';$('approvedBy').value='';$('drawColor').value='#176f91';$('rccColor').value='#e2eaf0';$('pccColor').value='#fff0c9';$('solingColor').value='#e8dfd2';window._lastUnit='m'; $('type').value='u';$('length').value=100;$('b').value=.35;$('depth').value=.30;$('wall').value=.12;$('bed').value=.12;$('pccWidth').value=.65;$('pccThk').value=.075;$('pccGrade').value='M10';$('rccGrade').value='M20';$('fb').value=.10;$('excSide').value=.15;$('excExtra').value=.10;$('z').value=1;$('dia').value=.60;$('tmtDia').value='10';$('showTmt').checked=true;$('slope').value=.001;$('n').value=.015;$('material').value='RCC / Concrete';update();}
+function openTips(){$('tipsModal').classList.add('show')}function closeTips(){$('tipsModal').classList.remove('show')}
+ids.forEach(id=>$(id).addEventListener('input',update));['useFb','useSoling','useForm','officeName','location','estimatedBy','checkedBy','approvedBy','drawColor','rccColor','pccColor','solingColor'].forEach(id=>$(id).addEventListener('change',update));['officeName','location','estimatedBy','checkedBy','approvedBy','plyWidth','plyHeight','plyLength','plyThk'].forEach(id=>$(id).addEventListener('input',update));
+$('unit').addEventListener('change',()=>{const old=window._lastUnit||'m',next=$('unit').value,ratio=old==='m'&&next==='cm'?100:old==='cm'&&next==='m'?.01:1;['length','b','depth','wall','bed','pccWidth','pccThk','fb','excSide','excExtra','dia','solingThk','plyWidth','plyHeight','plyLength'].forEach(id=>$(id).value=(Number($(id).value)*ratio).toFixed(next==='cm'?1:3));window._lastUnit=next;update();});
+window._lastUnit=$('unit').value;update();
+</script></body></html>
